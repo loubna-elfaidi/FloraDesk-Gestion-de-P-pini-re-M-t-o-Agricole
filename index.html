@@ -7,14 +7,210 @@
     <title>FloraDesk</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body class="font-['Inter',sans-serif]">
-    <header class="bg-[#1F4D3A] text-[#f7f6f1] w-[1440px] px-6 py-4">
-        <i class="fa-solid fa-leaf"></i>
-        <span >FloraDesk</span>
+    <header class="px-[10%] bg-[#1F4D3A] text-[#f7f6f1] px-6 py-4 flex justify-between items-center">
+        <div>
+            <i class="fa-solid fa-leaf text-[28px]"></i>
+            <span class="font-semibold text-[30px] text-[#F7F6F1]">FloraDesk</span>
+        </div>
+        <button id="bouton_ouvrir" class="rounded-xl  bg-[#F7F6F1] text-[#1F4D3A] font-semibold py-3 mt-auto">+ Ajouter</button>
     </header>
+    <main class="px-[10%] bg-[#F7F6F1]">
+        <section class="py-5 grid lg:grid-cols-3 gap-5">
+            <div class="flex flex-col gap-4 lg:col-span-2 justify-around min-w-0">
+                <div class="bg-[#E6EDDD] rounded-2xl p-4">
+                    <h1 class="font-['Playfair_Display',serif] font-bold text-[24px] text-[#1F4D3A]">Bonjour, bienvenu
+                        sur FloraDesk !</h1>
+                    <p class=" text-sm text-gray-600">Gérez votre pépinière en toute simplicité</p>
+                </div>
+                <div class="grid grid-col-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-4 flex items-center gap-4">
+                        <div>
+                            <i class="fa-solid fa-leaf text-[20px] text-[#1F4D3A]"></i>
+                        </div>
+                        <div>
+                            <p class=" font-['Playfair_Display',serif] font-semibold text-[30px]">128</p>
+                            <p class="text-sm text-gray-600">Références en stock</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 flex items-center gap-4">
+                        <div>
+                            <i class="fa-solid fa-cube text-[20px] text-[#1F4D3A]"></i>
+                        </div>
+                        <div>
+                            <p class="font-['Playfair_Display',serif] font-semibold text-[30px]">2 450</p>
+                            <p class="text-sm text-gray-600">Unités en stock</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 flex items-center gap-4">
+                        <div>
+                            <i class="fa-solid fa-database text-[20px] text-[#1F4D3A]"></i>
+                        </div>
+                        <div>
+                            <p class="font-['Playfair_Display',serif] font-semibold text-[30px]">18 750 DH</p>
+                            <p class="text-sm text-gray-600">Valeur du stock</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-[#1F4D3A] text-[#F7F6F1] rounded-2xl p-4 flex flex-col gap-4 col-span-1">
+                <h2 class="font-semibold text-[#f7f6f1]">Météo de la ferme</h2>
+                <form class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <label for="ville">Rechercher une ville</label>
+                    <input id="ville" type="text" placeholder="Rechercher une ville (ex: Rabat)"
+                        class="md:col-span-2 rounded-lg bg-[#F7F6F1] text-sm px-3 py-2 text-gray-700">
+                </form>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="meteo-temp" class="font-['Playfair_Display',serif] text-[40px]">22°C</p>
+                        <p id="meteo-desc" class="text-xs mt-1">Rabat · Ciel dégagé</p>
+                    </div>
+                    <i class="fa-solid fa-sun text-[48px] text-[#F2B84B]"></i>
+                </div>
+                <div class="grid grid-cols-3 text-center text-xs">
+                    <div>
+                        <p class="opacity-80">Ven</p>
+                        <p id="meteo-minmax" class="font-semibold">12/26°C</p>
+                    </div>
+                    <div>
+                        <p class="opacity-80">Sam</p>
+                        <p id="meteo-pluie" class="font-semibold">0 mm</p>
+                    </div>
+                    <div>
+                        <p class="opacity-80">Aujourd'hui</p>
+                        <p id="meteo-humidite" class="font-semibold">58 %</p>
+                    </div>
+                </div>
+
+                <!-- 5. Bouton prévisions -->
+                <button type="button" class="rounded-lg bg-[#E3EBDD] text-[#1F4D3A] text-xs font-medium py-2">
+                    Prévisions pour 3 prochains jours
+                </button>
+
+            </div>
+        </section>
+        <section>
+
+            <dialog id="dialog_ajouter" >
+                <div class="flex items-center gap-3 pb-3 border-b border-[#1F4D3A] mb-4">
+                    <h2 class="font-semibold text-[24px]">Ajouter une plante</h2>
+                </div>
+                <form id="plant-form" class="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-6">
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                        <div class="flex flex-col gap-1">
+                            <label for="nom" class=" font-semibold">Nom commun *</label>
+                            <input id="nom" name="nom" type="text" placeholder="Ex : Lavande"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2">
+                            <p id="nom-error" class="text-xs text-red-600"></p>
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                            <label for="nom-scientifique" class=" font-semibold">Nom scientifique *</label>
+                            <input id="nom-scientifique" name="nom-scientifique" type="text" placeholder="Ex : Lavande"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2">
+                            <p id="nom-scientifique-error" class="text-xs text-red-600"></p>
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                            <label for="categorie" class="text-sm font-semibold">Catégorie *</label>
+                            <select id="categorie" name="categorie"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
+                                <option value="">Sélectionner</option>
+                                <option>Plante d'intérieur</option>
+                                <option>Aromatique</option>
+                                <option>Arbre fruitier</option>
+                                <option>Succulente</option>
+                            </select>
+                            <p id="categorie-error" class="text-xs text-red-600"></p>
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                            <label for="exposition" class="text-sm font-semibold">Exposition *</label>
+                            <select id="exposition" name="exposition"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
+                                <option value="">Sélectionner</option>
+                                <option>Soleil</option>
+                                <option>Mi-ombre</option>
+                                <option>Ombre</option>
+                            </select>
+                            <p id="exposition-error" class="text-xs text-red-600"></p>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="quantité" class="text-sm font-semibold">Quantité en stock <span
+                                    class="text-red-600">*</span></label>
+                            <input id="quantité" name="quantité" type="text" inputmode="decimal" placeholder="Ex : 10"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="prix" class="text-sm font-semibold">Prix unitaire (DH) <span
+                                    class="text-red-600">*</span></label>
+                            <input id="prix" name="prix" type="text" inputmode="decimal" placeholder="Ex : 45"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
+                            <p id="prix-error" class="text-xs text-red-600"></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-4 lg:border-l lg:border-gray-200 lg:pl-6">
+
+                        <div class="flex flex-col gap-1">
+                            <label for="image" class="text-sm font-semibold">Image (optionnelle)</label>
+                            <input id="image" name="image" type="text" placeholder="Ex : https://site.com/plante.jpg"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
+                        </div>
+
+                        <button type="submit" class="rounded-xl bg-[#1F4D3A] text-white font-semibold py-3 mt-auto">
+                            + Ajouter la plante
+                        </button>
+                        <button id="bouton_fermer" type="submit" class="rounded-xl bg-[#1F4D3A] text-white font-semibold py-3 mt-auto">
+                            fermer
+                        </button>
+
+                    </div>
+                </form>
+            </dialog>
+
+         </section> 
+        <section class="">
+
+            <div class="filter grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <input id="input_rechercher" type="search" aria-label="Rechercher une plante" placeholder="Rechercher une plante..."
+                    class="flex rounded-xl border border-gray-200 bg-white px-3 py-2">
+
+                <select aria-label="Filtrer par catégorie" class="rounded-xl border border-gray-200 bg-white px-3 py-2">
+                    <option value="">Toutes catégories</option>
+                    <option>Plante d'intérieur</option>
+                    <option>Aromatique</option>
+                    <option>Arbre fruitier</option>
+                    <option>Succulente</option>
+                </select>
+
+                <select aria-label="Trier les plantes" class="rounded-xl border border-gray-200 bg-white px-3 py-2">
+                    <option value="">Trier par</option>
+                    <option value="nom-asc">Nom (A-Z)</option>
+                    <option value="nom-desc">Nom (Z-A)</option>
+                    <option value="prix-asc">Prix croissant</option>
+                    <option value="prix-desc">Prix décroissant</option>
+                    <option value="stock-asc">Quantité croissante</option>
+                </select>
+
+                <button type="button" class="rounded-xl bg-[#1F4D3A] text-white font-semibold px-6 py-2">
+                    Filtrer
+                </button>
+            </div>
+
+            <div id="section_cartes" class=" mt-5 grid gap-3 grid-col-1 md:grid-cols-3 xl:grid-cols-4">
+
+            </div>
+
+        </section>
+
+    </main>
 
 
 
@@ -27,7 +223,7 @@
 
 
 
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
 </body>
 
 </html>
