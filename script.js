@@ -89,9 +89,26 @@ function rechercher() {
         return plante.name.toLowerCase().includes(texte);
     })
 
-    console.log(resultat)
     afficherCartes(resultat)
 }
 
 
 input_rechercher.addEventListener("input", rechercher)
+
+const select_filtrage = document.getElementById("select_filtrage");
+function filterCategorie(){
+    const choix = select_filtrage.value;
+    if(choix === ""){
+        afficherCartes(plantes)
+    }else{
+        const resultat = plantes.filter((plante)=>{
+             return plante.category === choix ;
+        
+        })
+        afficherCartes(resultat)
+    }
+}
+console.log(filterCategorie)
+select_filtrage.addEventListener("change" , ()=>{
+    filterCategorie()
+})
