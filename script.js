@@ -1,0 +1,81 @@
+let plantes = [];
+
+async function chargerdata() {
+    try {
+        const reponse = await fetch("./data/plants.json")
+        const data = await reponse.json();
+
+        // console.log(data);
+
+
+        plantes = data.plants
+
+        // console.log(plantes);
+
+
+    } catch (erreur) {
+        console.error("Erreur :", erreur);
+    }
+}
+await chargerdata()
+
+
+const section_cartes = document.getElementById("section_cartes")
+function afficherCartes(data) {
+    section_cartes.innerHTML = "";
+
+    data.forEach((plante) => {
+        const carte = document.createElement("article")
+        carte.className = "bg-white rounded-2xl p-3 flex flex-col gap-3";
+
+        const img = document.createElement("img");
+        img.src = plante.image;
+        img.alt = plante.name;
+        img.className = "h-[140px] w-full rounded-xl";
+
+        const nom = document.createElement("h3");
+        nom.className = "font-semibold";
+        nom.textContent = plante.name;
+
+        const categorie = document.createElement("p");
+        categorie.className = "text-xs text-gray-600";
+        categorie.textContent = plante.category;
+
+        const prix = document.createElement("p");
+        prix.className = "font-semibold";
+        prix.textContent = plante.price + " DH";
+
+        const stock = document.createElement("p");
+        stock.className = "text-sm";
+        stock.textContent = "Stock : " + plante.quantity;
+
+        const btnModifier = document.createElement("button");
+        btnModifier.className = "flex-1 rounded-lg border border-gray-300 py-1.5 text-sm";
+        btnModifier.textContent = "Modifier";
+
+        const btnSupprimer = document.createElement("button");
+        btnSupprimer.className = "flex-1 rounded-lg bg-red-100 text-red-700 py-1.5 text-sm";
+        btnSupprimer.textContent = "Supprimer";
+
+        const boutons = document.createElement("div");
+        boutons.className = "flex gap-2";
+        boutons.append(btnModifier, btnSupprimer);
+
+        carte.append(img, nom, categorie, prix, stock, boutons);
+        section_cartes.append(carte);
+    })
+}
+afficherCartes(plantes);
+
+
+const bouton_ouvrir = document.getElementById("bouton_ouvrir");
+const bouton_fermer = document.getElementById("outon_fermer");
+const dialog_ajout = document.getElementById("dialog_ajouter");
+bouton_ouvrir.addEventListener("click", () => {
+    dialog_ajout.showModal();
+})
+
+// bouton_fermer.addEventListener("click", () => {
+//     dialog_ajout.closest();
+// })
+
