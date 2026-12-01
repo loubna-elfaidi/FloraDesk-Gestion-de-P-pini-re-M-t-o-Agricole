@@ -56,6 +56,9 @@ function afficherCartes(data) {
         const btnSupprimer = document.createElement("button");
         btnSupprimer.className = "flex-1 rounded-lg bg-red-100 text-red-700 py-1.5 text-sm";
         btnSupprimer.textContent = "Supprimer";
+        btnSupprimer.addEventListener("click" , ()=>{
+            supprimer(plante.id)
+        })
 
         const boutons = document.createElement("div");
         boutons.className = "flex gap-2";
@@ -75,9 +78,9 @@ bouton_ouvrir.addEventListener("click", () => {
     dialog_ajout.showModal();
 })
 
-// bouton_fermer.addEventListener("click", () => {
-//     dialog_ajout.closest();
-// })
+bouton_fermer.addEventListener("click", () => {
+    dialog_ajout.closest();
+})
 
 
 
@@ -108,7 +111,17 @@ function filterCategorie(){
         afficherCartes(resultat)
     }
 }
-console.log(filterCategorie)
+
 select_filtrage.addEventListener("change" , ()=>{
-    filterCategorie()
+    filterCategorie();
 })
+
+function supprimer(id){
+    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+    if(confirmation){
+        plantes = plantes.filter((plante)=>plante.id !== id)
+        afficherCartes(plantes)
+    }
+
+}
+
