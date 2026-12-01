@@ -79,3 +79,19 @@ bouton_ouvrir.addEventListener("click", () => {
 //     dialog_ajout.closest();
 // })
 
+
+
+const input_rechercher = document.getElementById("input_rechercher");
+function rechercher() {
+    const texte = input_rechercher.value.toLowerCase().trim();
+
+    const resultat = plantes.filter((plante) => {
+        return plante.name.toLowerCase().includes(texte);
+    })
+
+    console.log(resultat)
+    afficherCartes(resultat)
+}
+
+
+input_rechercher.addEventListener("input", rechercher)
