@@ -56,7 +56,7 @@ function afficherCartes(data) {
         const btnSupprimer = document.createElement("button");
         btnSupprimer.className = "flex-1 rounded-lg bg-red-100 text-red-700 py-1.5 text-sm";
         btnSupprimer.textContent = "Supprimer";
-        btnSupprimer.addEventListener("click" , ()=>{
+        btnSupprimer.addEventListener("click", () => {
             supprimer(plante.id)
         })
 
@@ -78,50 +78,77 @@ bouton_ouvrir.addEventListener("click", () => {
     dialog_ajout.showModal();
 })
 
-bouton_fermer.addEventListener("click", () => {
-    dialog_ajout.closest();
-})
+// bouton_fermer.addEventListener("click", () => {
+//     dialog_ajout.closest();
+// })
 
+
+function supprimer(id) {
+    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+    if (confirmation) {
+        plantes = plantes.filter((plante) => plante.id !== id)
+        filtragesplantes()
+    }
+
+}
 
 
 const input_rechercher = document.getElementById("input_rechercher");
-function rechercher() {
-    const texte = input_rechercher.value.toLowerCase().trim();
-
-    const resultat = plantes.filter((plante) => {
-        return plante.name.toLowerCase().includes(texte);
-    })
-
-    afficherCartes(resultat)
-}
-
-
-input_rechercher.addEventListener("input", rechercher)
-
 const select_filtrage = document.getElementById("select_filtrage");
-function filterCategorie(){
-    const choix = select_filtrage.value;
-    if(choix === ""){
-        afficherCartes(plantes)
-    }else{
-        const resultat = plantes.filter((plante)=>{
-             return plante.category === choix ;
-        
-        })
-        afficherCartes(resultat)
+const select_trierplantes = document.getElementById("trierplantes");
+
+
+function trierPlantes(copie_plantes) {
+    const trier_plantes = select_trierplantes.value;
+    if (trier_plantes === "AZ") {
+        copie_plantes.sort((a, b) => a.name.localeCompare(b.name, "fr"))
     }
+    else if (trier_plantes === "ZA") {
+        copie_plantes.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+    }
+    else if (trier_plantes === "prix-CR") {
+        copie_plantes.sort((a, b) => a.price - b.price)
+    }
+    else if (trier_plantes === "prix-DEC") {
+        copie_plantes.sort((a, b) => b.price - a.price)
+    } else if (trier_plantes === "stock") {
+        copie_plantes.sort((a, b) => a.quantity - b.quantity)
+    }
+
+    afficherCartes(copie_plantes)
 }
 
-select_filtrage.addEventListener("change" , ()=>{
-    filterCategorie();
+
+
+function filtragesplantes() {
+    const plantesfiltrer = plantes.filter((plante) => {
+
+        const rechercher = plante.name.toLowerCase().includes(input_rechercher.value.trim().toLowerCase());
+        console.log(rechercher)
+        let filter_Categorie 
+
+        if (select_filtrage.value === "tout_categorie") {
+            filter_Categorie = true ;
+
+        } else {
+            filter_Categorie = plante.category === select_filtrage.value;
+        }
+        return rechercher && filter_Categorie;  
+
+    })
+    trierPlantes(plantesfiltrer);
+}
+
+input_rechercher.addEventListener("input", ()=>{
+    filtragesplantes()
 })
 
-function supprimer(id){
-    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
-    if(confirmation){
-        plantes = plantes.filter((plante)=>plante.id !== id)
-        afficherCartes(plantes)
-    }
 
-}
+select_filtrage.addEventListener("change", () => {
+    filtragesplantes()
+})
+
+select_trierplantes.addEventListener("change", () => {
+    filtragesplantes()
+})
 
