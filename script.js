@@ -1,5 +1,7 @@
 let plantes = [];
 
+let idmodification = null;
+
 async function chargerdata() {
     try {
         const reponse = await fetch("./data/plants.json")
@@ -52,6 +54,9 @@ function afficherCartes(data) {
         const btnModifier = document.createElement("button");
         btnModifier.className = "flex-1 rounded-lg border border-gray-300 py-1.5 text-sm";
         btnModifier.textContent = "Modifier";
+        btnModifier.addEventListener("click", () => {
+            remplirformulaire(plante.id);
+        })
 
         const btnSupprimer = document.createElement("button");
         btnSupprimer.className = "flex-1 rounded-lg bg-red-100 text-red-700 py-1.5 text-sm";
@@ -66,21 +71,30 @@ function afficherCartes(data) {
 
         carte.append(img, nom, categorie, prix, stock, boutons);
         section_cartes.append(carte);
+
     })
 }
 afficherCartes(plantes);
 
 
 const bouton_ouvrir = document.getElementById("bouton_ouvrir");
-const bouton_fermer = document.getElementById("outon_fermer");
+const bouton_fermer = document.getElementById("bouton_fermer");
 const dialog_ajout = document.getElementById("dialog_ajouter");
 bouton_ouvrir.addEventListener("click", () => {
     dialog_ajout.showModal();
 })
 
-// bouton_fermer.addEventListener("click", () => {
-//     dialog_ajout.closest();
-// })
+bouton_fermer.addEventListener("click", () => {
+    document.getElementById("nom").disabled = false;
+    document.getElementById("nom-scientifique").disabled = false;
+    document.getElementById("exposition").disabled = false;
+    document.getElementById("quantité").disabled = false;
+    document.getElementById("image").disabled = false;
+    dialog_ajout.close();
+    idmodification = null;
+
+
+})
 
 
 function supprimer(id) {
@@ -88,6 +102,7 @@ function supprimer(id) {
     if (confirmation) {
         plantes = plantes.filter((plante) => plante.id !== id)
         filtragesplantes()
+        calculerIndicateurs()
     }
 
 }
@@ -101,10 +116,10 @@ const select_trierplantes = document.getElementById("trierplantes");
 function trierPlantes(copie_plantes) {
     const trier_plantes = select_trierplantes.value;
     if (trier_plantes === "AZ") {
-        copie_plantes.sort((a, b) => a.name.localeCompare(b.name, "fr"))
+        copie_plantes.sort((a, b) => a.name.localeCompare(b.name))
     }
     else if (trier_plantes === "ZA") {
-        copie_plantes.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+        copie_plantes.sort((a, b) => b.name.localeCompare(a.name));
     }
     else if (trier_plantes === "prix-CR") {
         copie_plantes.sort((a, b) => a.price - b.price)
@@ -125,21 +140,21 @@ function filtragesplantes() {
 
         const rechercher = plante.name.toLowerCase().includes(input_rechercher.value.trim().toLowerCase());
         console.log(rechercher)
-        let filter_Categorie 
+        let filter_Categorie
 
         if (select_filtrage.value === "tout_categorie") {
-            filter_Categorie = true ;
+            filter_Categorie = true;
 
         } else {
             filter_Categorie = plante.category === select_filtrage.value;
         }
-        return rechercher && filter_Categorie;  
+        return rechercher && filter_Categorie;
 
     })
     trierPlantes(plantesfiltrer);
 }
 
-input_rechercher.addEventListener("input", ()=>{
+input_rechercher.addEventListener("input", () => {
     filtragesplantes()
 })
 
@@ -151,4 +166,97 @@ select_filtrage.addEventListener("change", () => {
 select_trierplantes.addEventListener("change", () => {
     filtragesplantes()
 })
+
+
+const btn_ajouter = document.getElementById("bouton_ajouter");
+
+function ajouterplante() {
+    const nouvelleplante = {
+        id: Date.now(),
+        name: document.getElementById("nom").value,
+        scientificName: document.getElementById("nom-scientifique").value,
+        category: document.getElementById("categorie").value,
+        exposition: document.getElementById("exposition").value,
+        watering: document.getElementById("arrosage").value,
+        quantity: Number(document.getElementById("quantité").value),
+        price: Number(document.getElementById("prix").value),
+        image: document.getElementById("image").value
+    }
+    plantes.unshift(nouvelleplante);
+    afficherCartes(plantes)
+    dialog_ajout.close()
+
+
+
+}
+
+btn_ajouter.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (idmodification === null) {
+        ajouterplante();
+    } else {
+        modifiercarte(idmodification)
+    }
+    calculerIndicateurs()
+    afficherCartes(plantes)
+})
+
+function calculerIndicateurs() {
+    const nombre_références = plantes.length;
+
+    const globale_stock = plantes.reduce((total, plante) => total + plante.quantity, 0);
+
+    const prix_total = plantes.reduce((total, plante) => total + plante.price * plante.quantity, 0);
+
+    document.getElementById("nombre_référence").textContent = nombre_références;
+    document.getElementById("global_stock").textContent = globale_stock;
+    document.getElementById("prix_total").textContent = prix_total;
+}
+calculerIndicateurs()
+
+function remplirformulaire(id) {
+    const plante = plantes.find((p) => p.id === id);
+    idmodification = id;
+    document.getElementById("nom").value = plante.name;
+    document.getElementById("nom-scientifique").value = plante.scientificName;
+    document.getElementById("categorie").value = plante.category;
+    document.getElementById("exposition").value = plante.exposition;
+    document.getElementById("arrosage").value = plante.watering;
+    document.getElementById("quantité").value = plante.quantity;
+    document.getElementById("prix").value = plante.price;
+    document.getElementById("image").value = plante.image;
+
+    document.getElementById("titre_form").textContent = "Modifier la plante";
+    document.getElementById("bouton_ajouter").textContent = "Enregistrer";
+
+    document.getElementById("nom").disabled = true;
+    document.getElementById("nom-scientifique").disabled = true;
+    document.getElementById("exposition").disabled = true;
+    document.getElementById("quantité").disabled = true;
+    document.getElementById("image").disabled = true;
+
+
+
+    dialog_ajout.showModal();
+
+}
+
+function modifiercarte(id) {
+    const plante = plantes.find((p) => p.id === id)
+    plante.category = document.getElementById("categorie").value;
+    plante.watering = document.getElementById("arrosage").value;
+    plante.price = document.getElementById("prix").value;
+
+    document.getElementById("nom").disabled = false;
+    document.getElementById("nom-scientifique").disabled = false;
+    document.getElementById("exposition").disabled = false;
+    document.getElementById("quantité").disabled = false;
+    document.getElementById("image").disabled = false;
+
+
+    idmodification = null;
+    dialog_ajout.close()
+
+}
+
 

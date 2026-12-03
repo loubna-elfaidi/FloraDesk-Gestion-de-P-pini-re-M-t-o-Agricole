@@ -18,7 +18,8 @@
             <i class="fa-solid fa-leaf text-[28px]"></i>
             <span class="font-semibold text-[30px] text-[#F7F6F1]">FloraDesk</span>
         </div>
-        <button id="bouton_ouvrir" class="rounded-xl  bg-[#F7F6F1] text-[#1F4D3A] font-semibold py-3 mt-auto">+ Ajouter</button>
+        <button id="bouton_ouvrir" class="rounded-xl  bg-[#F7F6F1] text-[#1F4D3A] font-semibold py-3 mt-auto">+
+            Ajouter</button>
     </header>
     <main class="px-[10%] bg-[#F7F6F1]">
         <section class="py-5 grid lg:grid-cols-3 gap-5">
@@ -34,7 +35,7 @@
                             <i class="fa-solid fa-leaf text-[20px] text-[#1F4D3A]"></i>
                         </div>
                         <div>
-                            <p class=" font-['Playfair_Display',serif] font-semibold text-[30px]">128</p>
+                            <p id="nombre_référence" class=" font-['Playfair_Display',serif] font-semibold text-[30px]"></p>
                             <p class="text-sm text-gray-600">Références en stock</p>
                         </div>
                     </div>
@@ -43,7 +44,7 @@
                             <i class="fa-solid fa-cube text-[20px] text-[#1F4D3A]"></i>
                         </div>
                         <div>
-                            <p class="font-['Playfair_Display',serif] font-semibold text-[30px]">2 450</p>
+                            <p id="global_stock" class="font-['Playfair_Display',serif] font-semibold text-[30px]"></p>
                             <p class="text-sm text-gray-600">Unités en stock</p>
                         </div>
                     </div>
@@ -52,7 +53,7 @@
                             <i class="fa-solid fa-database text-[20px] text-[#1F4D3A]"></i>
                         </div>
                         <div>
-                            <p class="font-['Playfair_Display',serif] font-semibold text-[30px]">18 750 DH</p>
+                            <p id="prix_total" class="font-['Playfair_Display',serif] font-semibold text-[30px]"></p>
                             <p class="text-sm text-gray-600">Valeur du stock</p>
                         </div>
                     </div>
@@ -87,7 +88,7 @@
                     </div>
                 </div>
 
-                <!-- 5. Bouton prévisions -->
+            
                 <button type="button" class="rounded-lg bg-[#E3EBDD] text-[#1F4D3A] text-xs font-medium py-2">
                     Prévisions pour 3 prochains jours
                 </button>
@@ -96,13 +97,15 @@
         </section>
         <section>
 
-            <dialog id="dialog_ajouter" >
+            <dialog id="dialog_ajouter"
+                class="p-8 rounded-2xl w-full max-w-4xl backdrop:bg-black/40 backdrop:backdrop-blur-sm">
                 <div class="flex items-center gap-3 pb-3 border-b border-[#1F4D3A] mb-4">
-                    <h2 class="font-semibold text-[24px]">Ajouter une plante</h2>
+                    <h2 id="titre_form" class="font-semibold text-[24px]">Ajouter une plante</h2>
                 </div>
-                <form id="plant-form" class="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-6">
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <form id="plant-form" class="flex flex-col gap-6">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
                         <div class="flex flex-col gap-1">
                             <label for="nom" class=" font-semibold">Nom commun *</label>
@@ -142,12 +145,14 @@
                             </select>
                             <p id="exposition-error" class="text-xs text-red-600"></p>
                         </div>
+
                         <div class="flex flex-col gap-1">
                             <label for="quantité" class="text-sm font-semibold">Quantité en stock <span
                                     class="text-red-600">*</span></label>
                             <input id="quantité" name="quantité" type="text" inputmode="decimal" placeholder="Ex : 10"
                                 class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
                         </div>
+
                         <div class="flex flex-col gap-1">
                             <label for="prix" class="text-sm font-semibold">Prix unitaire (DH) <span
                                     class="text-red-600">*</span></label>
@@ -155,34 +160,49 @@
                                 class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
                             <p id="prix-error" class="text-xs text-red-600"></p>
                         </div>
-                    </div>
-                    <div class="flex flex-col gap-4 lg:border-l lg:border-gray-200 lg:pl-6">
+
+                        <div class="flex flex-col gap-1">
+                            <label for="arrosage" class="text-sm font-semibold">Arrosage *</label>
+                            <select id="arrosage" name="arrosage"
+                                class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
+                                <option value="">Sélectionner</option>
+                                <option>Faible</option>
+                                <option>Modéré</option>
+                                <option>Fréquent</option>
+                            </select>
+                            <p id="arrosage-error" class="text-xs text-red-600"></p>
+                        </div>
 
                         <div class="flex flex-col gap-1">
                             <label for="image" class="text-sm font-semibold">Image (optionnelle)</label>
                             <input id="image" name="image" type="text" placeholder="Ex : https://site.com/plante.jpg"
                                 class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
                         </div>
+                    </div>
 
-                        <button type="submit" class="rounded-xl bg-[#1F4D3A] text-white font-semibold py-3 mt-auto">
+                    <div class="flex flex-col sm:flex-row sm:justify-end gap-3">
+                        <button id="bouton_ajouter" type="submit"
+                            class="rounded-xl bg-[#1F4D3A] text-white font-semibold py-3 px-8">
                             + Ajouter la plante
                         </button>
-                        <button id="bouton_fermer" type="submit" class="rounded-xl bg-[#1F4D3A] text-white font-semibold py-3 mt-auto">
+                        <button id="bouton_fermer" type="button"
+                            class="rounded-xl bg-[#1F4D3A] text-white font-semibold py-3 px-8">
                             fermer
                         </button>
-
                     </div>
                 </form>
             </dialog>
 
-         </section> 
+        </section>
         <section class="">
 
             <div class="filter grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-                <input id="input_rechercher" type="search" aria-label="Rechercher une plante" placeholder="Rechercher une plante..."
+                <input id="input_rechercher" type="search" aria-label="Rechercher une plante"
+                    placeholder="Rechercher une plante..."
                     class="flex rounded-xl border border-gray-200 bg-white px-3 py-2">
 
-                <select id="select_filtrage" aria-label="Filtrer par catégorie" class="rounded-xl border border-gray-200 bg-white px-3 py-2">
+                <select id="select_filtrage" aria-label="Filtrer par catégorie"
+                    class="rounded-xl border border-gray-200 bg-white px-3 py-2">
                     <option value="tout_categorie">Toutes catégories</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Aromatique">Aromatique</option>
@@ -190,7 +210,8 @@
                     <option value="Succulente">Succulente</option>
                 </select>
 
-                <select id="trierplantes" aria-label="Trier les plantes" class="rounded-xl border border-gray-200 bg-white px-3 py-2">
+                <select id="trierplantes" aria-label="Trier les plantes"
+                    class="rounded-xl border border-gray-200 bg-white px-3 py-2">
                     <option value="">Trier par</option>
                     <option value="AZ">Nom (A-Z)</option>
                     <option value="ZA">Nom (Z-A)</option>
