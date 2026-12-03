@@ -192,6 +192,9 @@ function ajouterplante() {
 
 btn_ajouter.addEventListener("click", (e) => {
     e.preventDefault();
+    if(validationAjouter() === false){
+        return
+    }
     if (idmodification === null) {
         ajouterplante();
     } else {
@@ -258,5 +261,67 @@ function modifiercarte(id) {
     dialog_ajout.close()
 
 }
+
+
+const regexNom = /^[A-Za-zÀ-ÿ ]+$/;
+const regexQuantite = /^\d+$/;
+const regexPrix = /^\d+([.,]\d+)?$/;
+const regexImage = /^$|^https?:\/\/\S+$/;
+
+function validationAjouter() {
+    let valide = true ;
+    const nom = document.getElementById("nom").value
+    if (regexNom.test(nom) === false) {
+        document.getElementById("nom-error").textContent = "Entrer les lettres seulement";
+        valide = false 
+    } else {
+        document.getElementById("nom-error").textContent = "";
+    }
+
+    const categorie = document.getElementById("categorie").value;
+    if (categorie === "") {
+        document.getElementById("categorie-error").textContent = "Choisissez une catégorie";
+        valide = false 
+    } else {
+        document.getElementById("categorie-error").textContent = "";
+    }
+
+    const exposition = document.getElementById("exposition").value
+    if (exposition === "") {
+        document.getElementById("exposition-error").textContent = "Choisissez une exposition";
+        valide = false 
+    } else {
+        document.getElementById("exposition-error").textContent = "";
+    }
+
+    const quantite = document.getElementById("quantité").value;
+    if (regexQuantite.test(quantite) === false) {
+        document.getElementById("quantite-error").textContent = "Nombre entier positif seulement";
+        valide = false 
+    } else {
+        document.getElementById("quantite-error").textContent = "";
+    }
+
+    const prix = document.getElementById("prix").value.trim();
+
+    if (regexPrix.test(prix) === false) {
+        document.getElementById("prix-error").textContent = "Prix invalide (ex : 45 ou 45,50)";
+        valide = false 
+    } else {
+        document.getElementById("prix-error").textContent = "";
+    }
+
+    const image = document.getElementById("image").value.trim();
+
+    if (regexImage.test(image) === false) {
+        document.getElementById("image-error").textContent = "Entrez un lien valide (https://...)";
+        valide = false 
+    } else {
+        document.getElementById("image-error").textContent = "";
+    }
+    return valide 
+
+}
+
 
 
