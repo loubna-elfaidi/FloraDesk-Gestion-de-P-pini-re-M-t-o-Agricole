@@ -62,35 +62,27 @@
             <div class="bg-[#1F4D3A] text-[#F7F6F1] rounded-2xl p-4 flex flex-col gap-4 col-span-1">
                 <h2 class="font-semibold text-[#f7f6f1]">Météo de la ferme</h2>
                 <form class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <label for="ville">Rechercher une ville</label>
-                    <input id="ville" type="text" placeholder="Rechercher une ville (ex: Rabat)"
-                        class="md:col-span-2 rounded-lg bg-[#F7F6F1] text-sm px-3 py-2 text-gray-700">
+                    <label for="ville" class="col-span-3">Rechercher une ville</label>
+                    <div class="grid grid-cols-4 md:col-span-3 gap-1">
+                        <input id="inputrecherche" type="text" placeholder="Rechercher une ville (ex: Rabat)"
+                            class="col-span-3 rounded-lg bg-[#F7F6F1] text-sm px-3 py-2 text-gray-700">
+                        <button id="meteo-search" class="h-11 rounded-xl bg-white px-4 text-sm font-bold text-green-950 hover:bg-green-100">Chercher</button>
+                    </div>
                 </form>
                 <div class="flex items-center justify-between">
                     <div>
-                        <p id="meteo-temp" class="font-['Playfair_Display',serif] text-[40px]">22°C</p>
-                        <p id="meteo-desc" class="text-xs mt-1">Rabat · Ciel dégagé</p>
+                        <p id="temperature-ville" class="font-['Playfair_Display',serif] text-[40px]"></p>
+                        <p id="ville" class="text-xs mt-1"></p>
                     </div>
                     <i class="fa-solid fa-sun text-[48px] text-[#F2B84B]"></i>
                 </div>
-                <div class="grid grid-cols-3 text-center text-xs">
-                    <div>
-                        <p class="opacity-80">Ven</p>
-                        <p id="meteo-minmax" class="font-semibold">12/26°C</p>
-                    </div>
-                    <div>
-                        <p class="opacity-80">Sam</p>
-                        <p id="meteo-pluie" class="font-semibold">0 mm</p>
-                    </div>
-                    <div>
-                        <p class="opacity-80">Aujourd'hui</p>
-                        <p id="meteo-humidite" class="font-semibold">58 %</p>
-                    </div>
+                <div class="grid grid-cols-3 gap-2 text-xs text-green-200">
+                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Vent<span id="vitesse_vent" class="mt-3 block text-sm"></span></div>
+                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Pluie<span id="pluie" class="mt-3 block text-sm"></span></div>
+                    <div  class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Humidité<span id="Humidite" class="mt-3 block text-sm"></span></div>
                 </div>
-
-            
                 <button type="button" class="rounded-lg bg-[#E3EBDD] text-[#1F4D3A] text-xs font-medium py-2">
-                    Prévisions pour 3 prochains jours
+                    ----
                 </button>
 
             </div>
@@ -222,8 +214,8 @@
                     <option value="stock">Quantité croissante</option>
                 </select>
 
-                <button type="button" class="rounded-xl bg-[#1F4D3A] text-white font-semibold px-6 py-2">
-                    Filtrer
+                <button id="btn-reinitialiser" type="button" class="rounded-xl bg-[#1F4D3A] text-white font-semibold px-6 py-2">
+                    Réinitialiser
                 </button>
             </div>
 
