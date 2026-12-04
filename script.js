@@ -349,6 +349,43 @@ function validationAjouter() {
 
 }
 
+const nom = document.getElementById("nom");
+const quantite = document.getElementById("quantité");
+const prix = document.getElementById("prix");
+const nom_scientifique = document.getElementById("nom-scientifique");
+
+nom.addEventListener("input", () => {
+    console.log("loubna")
+    if (regexNom.test(nom.value) === false && nom.value) {
+        document.getElementById("nom-error").textContent = "Entrer les lettres seulement";
+    } else {
+        document.getElementById("nom-error").textContent = "";
+    }
+})
+quantite.addEventListener("input", () => {
+    if (regexQuantite.test(quantite.value) === false && quantite.value) {
+        document.getElementById("quantite-error").textContent = "Nombre entier positif seulement";
+    } else {
+        document.getElementById("quantite-error").textContent = "";
+    }
+})
+prix.addEventListener("click", () => {
+    if (regexPrix.test(prix.value) === false && prix.value) {
+        console.log("loubna zwina")
+        document.getElementById("prix-error").textContent = "Prix invalide (ex : 45 ou 45,50)";
+    } else {
+        document.getElementById("prix-error").textContent = "";
+    }
+})
+nom_scientifique.addEventListener("click", () => {
+    if (regexNom.test(nom_scientifique.value) === false && nom_scientifique.value) {
+        document.getElementById("nom-scie ntifique-error").textContent = "Entrer les lettres seulement";
+    } else {
+        document.getElementById("nom-scientifique-error").textContent = "";
+    }
+
+})
+
 
 async function Coordonneesville(ville) {
     const reponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&format=json&countryCode=MA`);
