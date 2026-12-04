@@ -2,19 +2,62 @@ let plantes = [];
 
 let idmodification = null;
 
+
+const formAjouter = document.getElementById("plant-form");
+const section_cartes = document.getElementById("section_cartes")
+const message_conseil = document.getElementById("message_conseil");
+const btn_reinitialiser = document.getElementById("btn-reinitialiser");
+const input_rechercherplante = document.getElementById("input_rechercher");
+const select_categorie = document.getElementById("select_filtrage");
+const select_trier = document.getElementById("trierplantes");
+const vide = document.getElementById("vide");
+const bouton_ouvrir = document.getElementById("bouton_ouvrir");
+const bouton_fermer = document.getElementById("bouton_fermer");
+const dialog_ajout = document.getElementById("dialog_ajouter");
+const input_rechercher = document.getElementById("input_rechercher");
+const select_filtrage = document.getElementById("select_filtrage");
+const select_trierplantes = document.getElementById("trierplantes");
+const submition = document.getElementById("bouton_ajouter");
+const nom = document.getElementById("nom");
+const quantite = document.getElementById("quantité");
+const prix = document.getElementById("prix");
+const nom_scientifique = document.getElementById("nom-scientifique");
+const loading = document.getElementById("meteo-loading");
+const erreur = document.getElementById("meteo-erreur");
+const temperature = document.getElementById("temperature-ville");
+const content = document.getElementById("")
+const nomville = document.getElementById("ville");
+const vent = document.getElementById("vitesse_vent");
+const pluie = document.getElementById("pluie");
+const humidite = document.getElementById("Humidite");
+const btn_rechercher = document.getElementById("meteo-search");
+const input_ville = document.getElementById("inputrecherche");
+
+bouton_ouvrir.addEventListener("click", () => {
+    dialog_ajout.showModal();
+})
+
+bouton_fermer.addEventListener("click", () => {
+    document.getElementById("nom").disabled = false;
+    document.getElementById("nom-scientifique").disabled = false;
+    document.getElementById("exposition").disabled = false;
+    document.getElementById("quantité").disabled = false;
+    document.getElementById("image").disabled = false;
+
+    formAjouter.reset();
+    dialog_ajout.close();
+    idmodification = null;
+})
+
+
+
 async function chargerdata() {
     try {
         const reponse = await fetch("./data/plants.json")
         const data = await reponse.json();
-
-        // console.log(data);
-
-
+        
         plantes = data.plants
-
-        // console.log(plantes);
-
-
+        
     } catch (erreur) {
         console.error("Erreur :", erreur);
     }
@@ -22,16 +65,18 @@ async function chargerdata() {
 await chargerdata()
 
 
-const section_cartes = document.getElementById("section_cartes")
 function afficherCartes(data) {
     section_cartes.innerHTML = "";
-
+    if(data.length == 0){
+        vide.hidden = false
+    }
+    vide.hidden = true;
     data.forEach((plante) => {
         const carte = document.createElement("article")
         carte.className = "bg-white rounded-2xl p-3 flex flex-col gap-3";
 
         const img = document.createElement("img");
-        img.src = plante.image;
+        img.src = plante.image || "https://img.magnific.com/vecteurs-premium/aucune-photo-disponible-icone-vectorielle-symbole-image-par-defaut-image-bientot-disponible-pour-site-web-application-mobile_87543-14040.jpg";
         img.alt = plante.name;
         img.className = "h-[140px] w-full rounded-xl";
 
@@ -80,113 +125,6 @@ function afficherCartes(data) {
 }
 afficherCartes(plantes);
 
-
-const bouton_ouvrir = document.getElementById("bouton_ouvrir");
-const bouton_fermer = document.getElementById("bouton_fermer");
-const dialog_ajout = document.getElementById("dialog_ajouter");
-bouton_ouvrir.addEventListener("click", () => {
-    dialog_ajout.showModal();
-})
-
-bouton_fermer.addEventListener("click", () => {
-    document.getElementById("nom").disabled = false;
-    document.getElementById("nom-scientifique").disabled = false;
-    document.getElementById("exposition").disabled = false;
-    document.getElementById("quantité").disabled = false;
-    document.getElementById("image").disabled = false;
-    dialog_ajout.close();
-    idmodification = null;
-
-
-})
-
-
-function supprimer(id) {
-    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
-    if (confirmation) {
-        plantes = plantes.filter((plante) => plante.id !== id)
-        filtragesplantes()
-        calculerIndicateurs()
-    }
-
-}
-
-
-const input_rechercher = document.getElementById("input_rechercher");
-const select_filtrage = document.getElementById("select_filtrage");
-const select_trierplantes = document.getElementById("trierplantes");
-
-
-function trierPlantes(copie_plantes) {
-    const trier_plantes = select_trierplantes.value;
-    if (trier_plantes === "AZ") {
-        copie_plantes.sort((a, b) => a.name.localeCompare(b.name))
-    }
-    else if (trier_plantes === "ZA") {
-        copie_plantes.sort((a, b) => b.name.localeCompare(a.name));
-    }
-    else if (trier_plantes === "prix-CR") {
-        copie_plantes.sort((a, b) => a.price - b.price)
-    }
-    else if (trier_plantes === "prix-DEC") {
-        copie_plantes.sort((a, b) => b.price - a.price)
-    } else if (trier_plantes === "stock") {
-        copie_plantes.sort((a, b) => a.quantity - b.quantity)
-    }
-
-    afficherCartes(copie_plantes)
-}
-
-
-
-function filtragesplantes() {
-    const plantesfiltrer = plantes.filter((plante) => {
-
-        const rechercher = plante.name.toLowerCase().includes(input_rechercher.value.trim().toLowerCase());
-        console.log(rechercher)
-        let filter_Categorie
-
-        if (select_filtrage.value === "tout_categorie") {
-            filter_Categorie = true;
-
-        } else {
-            filter_Categorie = plante.category === select_filtrage.value;
-        }
-        return rechercher && filter_Categorie;
-
-    })
-    trierPlantes(plantesfiltrer);
-}
-
-input_rechercher.addEventListener("input", () => {
-    filtragesplantes()
-})
-
-
-select_filtrage.addEventListener("change", () => {
-    filtragesplantes()
-})
-
-select_trierplantes.addEventListener("change", () => {
-    filtragesplantes()
-})
-
-
-const btn_reinitialiser = document.getElementById("btn-reinitialiser");
-const input_rechercherplante = document.getElementById("input_rechercher");
-const select_categorie = document.getElementById("select_filtrage");
-const select_trier = document.getElementById("trierplantes");
-
-btn_reinitialiser.addEventListener("click", () => {
-    input_rechercherplante.value = "";
-    select_categorie.value = "";
-    select_trier.value = "";
-    afficherCartes(plantes);
-})
-
-
-const btn_ajouter = document.getElementById("bouton_ajouter");
-
 function ajouterplante() {
     const nouvelleplante = {
         id: Date.now(),
@@ -202,38 +140,7 @@ function ajouterplante() {
     plantes.unshift(nouvelleplante);
     afficherCartes(plantes)
     dialog_ajout.close()
-
-
-
 }
-
-btn_ajouter.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (validationAjouter() === false) {
-        return
-    }
-    if (idmodification === null) {
-        ajouterplante();
-    } else {
-        modifiercarte(idmodification)
-    }
-    calculerIndicateurs()
-    afficherCartes(plantes)
-})
-
-
-function calculerIndicateurs() {
-    const nombre_références = plantes.filter((plante) => plante.quantity !== 0);
-
-    const globale_stock = plantes.reduce((total, plante) => total + plante.quantity, 0);
-
-    const prix_total = plantes.reduce((total, plante) => total + plante.price * plante.quantity, 0);
-
-    document.getElementById("nombre_référence").textContent = nombre_références.length;
-    document.getElementById("global_stock").textContent = globale_stock;
-    document.getElementById("prix_total").textContent = prix_total;
-}
-calculerIndicateurs()
 
 function remplirformulaire(id) {
     const plante = plantes.find((p) => p.id === id);
@@ -280,6 +187,22 @@ function modifiercarte(id) {
 
 }
 
+submition.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (validationAjouter() === false) {
+        return
+    }
+    if (idmodification === null) {
+        ajouterplante();
+    } else {
+        modifiercarte(idmodification)
+    }
+    calculerIndicateurs()
+    afficherCartes(plantes)
+
+    formAjouter.reset(); 
+
+})
 
 const regexNom = /^[A-Za-zÀ-ÿ ]+$/;
 const regexQuantite = /^\d+$/;
@@ -349,11 +272,6 @@ function validationAjouter() {
 
 }
 
-const nom = document.getElementById("nom");
-const quantite = document.getElementById("quantité");
-const prix = document.getElementById("prix");
-const nom_scientifique = document.getElementById("nom-scientifique");
-
 nom.addEventListener("input", () => {
     console.log("loubna")
     if (regexNom.test(nom.value) === false && nom.value) {
@@ -386,6 +304,91 @@ nom_scientifique.addEventListener("click", () => {
 
 })
 
+function supprimer(id) {
+    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+    if (confirmation) {
+        plantes = plantes.filter((plante) => plante.id !== id)
+        filtragesplantes()
+        calculerIndicateurs()
+    }
+
+}
+
+function filtragesplantes() {
+    const plantesfiltrer = plantes.filter((plante) => {
+
+        const rechercher = plante.name.toLowerCase().includes(input_rechercher.value.trim().toLowerCase());
+        console.log(rechercher)
+        let filter_Categorie
+
+        if (select_filtrage.value === "tout_categorie") {
+            filter_Categorie = true;
+
+        } else {
+            filter_Categorie = plante.category === select_filtrage.value;
+        }
+        return rechercher && filter_Categorie;
+
+    })
+    trierPlantes(plantesfiltrer);
+}
+
+function trierPlantes(copie_plantes) {
+    const trier_plantes = select_trierplantes.value;
+    if (trier_plantes === "AZ") {
+        copie_plantes.sort((a, b) => a.name.localeCompare(b.name))
+    }
+    else if (trier_plantes === "ZA") {
+        copie_plantes.sort((a, b) => b.name.localeCompare(a.name));
+    }
+    else if (trier_plantes === "prix-CR") {
+        copie_plantes.sort((a, b) => a.price - b.price)
+    }
+    else if (trier_plantes === "prix-DEC") {
+        copie_plantes.sort((a, b) => b.price - a.price)
+    } else if (trier_plantes === "stock") {
+        copie_plantes.sort((a, b) => a.quantity - b.quantity)
+    }
+
+    afficherCartes(copie_plantes)
+}
+
+
+input_rechercher.addEventListener("input", () => {
+    filtragesplantes()
+})
+
+
+select_filtrage.addEventListener("change", () => {
+    filtragesplantes()
+})
+
+select_trierplantes.addEventListener("change", () => {
+    filtragesplantes()
+})
+
+btn_reinitialiser.addEventListener("click", () => {
+    input_rechercherplante.value = "";
+    select_categorie.value = "";
+    select_trier.value = "";
+    afficherCartes(plantes);
+})
+
+
+
+function calculerIndicateurs() {
+    const nombre_références = plantes.filter((plante) => plante.quantity !== 0);
+
+    const globale_stock = plantes.reduce((total, plante) => total + plante.quantity, 0);
+
+    const prix_total = plantes.reduce((total, plante) => total + plante.price * plante.quantity, 0);
+
+    document.getElementById("nombre_référence").textContent = nombre_références.length;
+    document.getElementById("global_stock").textContent = globale_stock;
+    document.getElementById("prix_total").textContent = prix_total;
+}
+calculerIndicateurs()
+
 
 async function Coordonneesville(ville) {
     const reponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&format=json&countryCode=MA`);
@@ -394,8 +397,7 @@ async function Coordonneesville(ville) {
     }
     const data = await reponse.json();
     console.log(data)
-    return data.results[0];
-
+    return data.results;
 }
 
 
@@ -406,33 +408,81 @@ async function meteo(latitude, longitude) {
     }
     const data = await reponse.json();
     return data.current
+}
 
 
+function reinitialiserMeteoDetail(){
+    temperature.textContent = `--°C`;
+    nomville.textContent = "--";
+    vent.textContent = `--Km/h`;
+    pluie.textContent = `--mm`;
+    humidite.textContent = `--%`;
+    message_conseil.textContent = "--";
 }
 
 async function meteodetaille(ville) {
-    const localisationVille = await Coordonneesville(ville);
-    const temps = await meteo(localisationVille.latitude, localisationVille.longitude);
-    console.log(temps);
+    ville = ville.trim();
+    if(ville == ""){
+        erreur.classList.remove("hidden");
+        erreur.textContent = "Entrez une ville"
+        reinitialiserMeteoDetail()
+        return;
+    }
+    loading.classList.remove("hidden");
+    try{
+        let localisationVille = await Coordonneesville(ville);
+        if(!localisationVille){
+            erreur.classList.remove("hidden");
+            erreur.textContent = "ville introuvable"
+            reinitialiserMeteoDetail()
+            return;
+        }
+        erreur.classList.add("hidden");
+        localisationVille = localisationVille[0]
+        const temps = await meteo(localisationVille.latitude, localisationVille.longitude);
+        
+        temperature.textContent = `${temps.temperature_2m}°C`;
+        nomville.textContent = ville;
+        vent.textContent = `${temps.wind_speed_10m}Km/h`;
+        pluie.textContent = `${temps.precipitation}mm`;
+        humidite.textContent = `${temps.relative_humidity_2m}%`;
 
-    const temperature = document.getElementById("temperature-ville");
-    const nomville = document.getElementById("ville");
-    const vent = document.getElementById("vitesse_vent");
-    const pluie = document.getElementById("pluie");
-    const humidite = document.getElementById("Humidite");
+        message_conseil.textContent = genererConseil(temps);
+
+    }catch(error) {
+        console.log(error)
+        erreur.classList.remove("hidden");
+        erreur.textContent = "impossible de récupérer la méteo !"
+        reinitialiserMeteoDetail()
+    } finally {
+        loading.classList.add("hidden");
+    }
 
 
-    temperature.textContent = `${temps.temperature_2m}°C`;
-    nomville.textContent = ville;
-    vent.textContent = `${temps.wind_speed_10m}Km/h`;
-    pluie.textContent = `${temps.precipitation}mm`;
-    humidite.textContent = `${temps.relative_humidity_2m}%`;
+
+
+
+
 }
+meteodetaille("safi")
 
-const btn_rechercher = document.getElementById("meteo-search");
-const input_ville = document.getElementById("inputrecherche");
+function genererConseil(meteo) {
+    if (meteo.precipitation > 0) {
+        return "Risque de pluie : réduire l'arrosage extérieur.";
+    }
+
+    if (meteo.temperature_2m >= 30) {
+        return "Forte chaleur : surveiller l'hydratation des plantes.";
+    }
+
+    if (meteo.relative_humidity_2m < 30) {
+        return "Air sec : surveiller l'humidité des plantes.";
+    }
+
+    return "Conditions météo normales : maintenir l'entretien habituel.";
+}
 
 btn_rechercher.addEventListener("click", (e) => {
     e.preventDefault();
     meteodetaille(input_ville.value.trim().toLowerCase());
-})
+});
