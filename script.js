@@ -39,10 +39,14 @@ function afficherCartes(data) {
         nom.className = "font-semibold";
         nom.textContent = plante.name;
 
-        const categorie = document.createElement("p");
-        categorie.className = "text-xs text-gray-600";
-        categorie.textContent = plante.category;
+        const categorie = document.createElement("span");
+        categorie.textContent = "Stock : " + plante.quantity;
 
+        if (plante.quantity < 5) {
+            categorie.className = "text-sm w-fit text-red-700 bg-red-100 border border-red-500 rounded-full px-2 py-0.5";
+        } else {
+            categorie.className = "text-sm w-fit";
+        }
         const prix = document.createElement("p");
         prix.className = "font-semibold";
         prix.textContent = plante.price + " DH";
@@ -168,6 +172,9 @@ select_trierplantes.addEventListener("change", () => {
 })
 
 
+
+
+
 const btn_ajouter = document.getElementById("bouton_ajouter");
 
 function ajouterplante() {
@@ -192,7 +199,7 @@ function ajouterplante() {
 
 btn_ajouter.addEventListener("click", (e) => {
     e.preventDefault();
-    if(validationAjouter() === false){
+    if (validationAjouter() === false) {
         return
     }
     if (idmodification === null) {
@@ -204,14 +211,15 @@ btn_ajouter.addEventListener("click", (e) => {
     afficherCartes(plantes)
 })
 
+
 function calculerIndicateurs() {
-    const nombre_références = plantes.length;
+    const nombre_références = plantes.filter((plante) => plante.quantity !== 0);
 
     const globale_stock = plantes.reduce((total, plante) => total + plante.quantity, 0);
 
     const prix_total = plantes.reduce((total, plante) => total + plante.price * plante.quantity, 0);
 
-    document.getElementById("nombre_référence").textContent = nombre_références;
+    document.getElementById("nombre_référence").textContent = nombre_références.length;
     document.getElementById("global_stock").textContent = globale_stock;
     document.getElementById("prix_total").textContent = prix_total;
 }
@@ -269,59 +277,115 @@ const regexPrix = /^\d+([.,]\d+)?$/;
 const regexImage = /^$|^https?:\/\/\S+$/;
 
 function validationAjouter() {
-    let valide = true ;
-    const nom = document.getElementById("nom").value
-    if (regexNom.test(nom) === false) {
+    let valide = true;
+    const nom = document.getElementById("nom")
+    if (regexNom.test(nom.value) === false) {
         document.getElementById("nom-error").textContent = "Entrer les lettres seulement";
-        valide = false 
+        valide = false
     } else {
         document.getElementById("nom-error").textContent = "";
     }
 
-    const categorie = document.getElementById("categorie").value;
-    if (categorie === "") {
+    const nom_scientifique = document.getElementById("nom-scientifique");
+    if (regexNom.test(nom_scientifique.value) === false) {
+        document.getElementById("nom-scientifique-error").textContent = "Entrer les lettres seulement";
+        valide = false
+    } else {
+        document.getElementById("nom-error").textContent = "";
+    }
+
+    const categorie = document.getElementById("categorie");
+    if (categorie.value === "") {
         document.getElementById("categorie-error").textContent = "Choisissez une catégorie";
-        valide = false 
+        valide = false
     } else {
         document.getElementById("categorie-error").textContent = "";
     }
 
-    const exposition = document.getElementById("exposition").value
-    if (exposition === "") {
+    const exposition = document.getElementById("exposition")
+    if (exposition.value === "") {
         document.getElementById("exposition-error").textContent = "Choisissez une exposition";
-        valide = false 
+        valide = false
     } else {
         document.getElementById("exposition-error").textContent = "";
     }
 
-    const quantite = document.getElementById("quantité").value;
-    if (regexQuantite.test(quantite) === false) {
+    const quantite = document.getElementById("quantité");
+    if (regexQuantite.test(quantite.value) === false) {
         document.getElementById("quantite-error").textContent = "Nombre entier positif seulement";
-        valide = false 
+        valide = false
     } else {
         document.getElementById("quantite-error").textContent = "";
     }
 
-    const prix = document.getElementById("prix").value.trim();
+    const prix = document.getElementById("prix");
 
-    if (regexPrix.test(prix) === false) {
+    if (regexPrix.test(prix.value) === false) {
         document.getElementById("prix-error").textContent = "Prix invalide (ex : 45 ou 45,50)";
-        valide = false 
+        valide = false
     } else {
         document.getElementById("prix-error").textContent = "";
     }
 
-    const image = document.getElementById("image").value.trim();
+    const image = document.getElementById("image");
 
-    if (regexImage.test(image) === false) {
+    if (regexImage.test(image.value.trim()) === false) {
         document.getElementById("image-error").textContent = "Entrez un lien valide (https://...)";
-        valide = false 
+        valide = false
     } else {
         document.getElementById("image-error").textContent = "";
     }
-    return valide 
+    return valide
 
 }
 
 
+async function Coordonneesville(ville) {
+    const reponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&format=json&countryCode=MA`);
+    if (!reponse.ok) {
+        throw new Error("probléme de requéte de ville ")
+    }
+    const data = await reponse.json();
+    console.log(data)
+    return data.results[0];
 
+}
+
+
+async function meteo(latitude, longitude) {
+    const reponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m`);
+    if (!reponse.ok) {
+        throw new Error("probléme de requéte de meteo data ")
+    }
+    const data = await reponse.json();
+    return data.current
+
+
+}
+
+async function meteodetaille(ville) {
+    const localisationVille = await Coordonneesville(ville);
+    const temps = await meteo(localisationVille.latitude, localisationVille.longitude);
+    console.log(temps);
+
+    const temperature = document.getElementById("temperature-ville");
+    const nomville = document.getElementById("ville");
+    const vent = document.getElementById("vitesse_vent");
+    const pluie = document.getElementById("pluie");
+    const humidite = document.getElementById("Humidite");
+
+
+    temperature.textContent = `${temps.temperature_2m}°C`;
+    nomville.textContent = ville;
+    vent.textContent = `${temps.wind_speed_10m}Km/h`;
+    pluie.textContent = `${temps.precipitation}mm`;
+    humidite.textContent = `${temps.relative_humidity_2m}%`;
+}
+
+const btn_rechercher = document.getElementById("meteo-search");
+const input_ville = document.getElementById("inputrecherche");
+
+btn_rechercher.addEventListener("click", (e) => {
+    e.preventDefault();
+    meteodetaille(input_ville.value.trim().toLowerCase());
+})
