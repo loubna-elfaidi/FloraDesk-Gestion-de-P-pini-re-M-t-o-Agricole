@@ -160,7 +160,6 @@ function remplirformulaire(id) {
     document.getElementById("nom").disabled = true;
     document.getElementById("nom-scientifique").disabled = true;
     document.getElementById("exposition").disabled = true;
-    document.getElementById("quantité").disabled = true;
     document.getElementById("image").disabled = true;
 
 
@@ -173,6 +172,7 @@ function modifiercarte(id) {
     const plante = plantes.find((p) => p.id === id)
     plante.category = document.getElementById("categorie").value;
     plante.watering = document.getElementById("arrosage").value;
+    plante.quantite = document.getElementById("quantité").value;
     plante.price = document.getElementById("prix").value;
 
     document.getElementById("nom").disabled = false;
