@@ -172,7 +172,17 @@ select_trierplantes.addEventListener("change", () => {
 })
 
 
+const btn_reinitialiser = document.getElementById("btn-reinitialiser");
+const input_rechercherplante = document.getElementById("input_rechercher");
+const select_categorie = document.getElementById("select_filtrage");
+const select_trier = document.getElementById("trierplantes");
 
+btn_reinitialiser.addEventListener("click", () => {
+    input_rechercherplante.value = "";
+    select_categorie.value = "";
+    select_trier.value = "";
+    afficherCartes(plantes);
+})
 
 
 const btn_ajouter = document.getElementById("bouton_ajouter");
