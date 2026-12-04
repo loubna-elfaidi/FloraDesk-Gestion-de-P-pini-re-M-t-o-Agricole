@@ -12,7 +12,7 @@
         rel="stylesheet">
 </head>
 
-<body class="font-['Inter',sans-serif]">
+<body class="font-['Inter',sans-serif] bg-[#F7F6F1]">
     <header class="px-[10%] bg-[#1F4D3A] text-[#f7f6f1] px-6 py-4 flex justify-between items-center">
         <div>
             <i class="fa-solid fa-leaf text-[28px]"></i>
@@ -21,7 +21,7 @@
         <button id="bouton_ouvrir" class="rounded-xl  bg-[#F7F6F1] text-[#1F4D3A] font-semibold py-3 mt-auto">+
             Ajouter</button>
     </header>
-    <main class="px-[10%] bg-[#F7F6F1]">
+    <main class="mx-auto ">
         <section class="py-5 grid lg:grid-cols-3 gap-5">
             <div class="flex flex-col gap-4 lg:col-span-2 justify-around min-w-0">
                 <div class="bg-[#E6EDDD] rounded-2xl p-4">
@@ -35,7 +35,8 @@
                             <i class="fa-solid fa-leaf text-[20px] text-[#1F4D3A]"></i>
                         </div>
                         <div>
-                            <p id="nombre_référence" class=" font-['Playfair_Display',serif] font-semibold text-[30px]"></p>
+                            <p id="nombre_référence" class=" font-['Playfair_Display',serif] font-semibold text-[30px]">
+                            </p>
                             <p class="text-sm text-gray-600">Références en stock</p>
                         </div>
                     </div>
@@ -63,27 +64,32 @@
                 <h2 class="font-semibold text-[#f7f6f1]">Météo de la ferme</h2>
                 <form class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <label for="ville" class="col-span-3">Rechercher une ville</label>
-                    <div class="grid grid-cols-4 md:col-span-3 gap-1">
+                    <div class="flex md:col-span-4 gap-1">
                         <input id="inputrecherche" type="text" placeholder="Rechercher une ville (ex: Rabat)"
-                            class="col-span-3 rounded-lg bg-[#F7F6F1] text-sm px-3 py-2 text-gray-700">
-                        <button id="meteo-search" class="h-11 rounded-xl bg-white px-4 text-sm font-bold text-green-950 hover:bg-green-100">Chercher</button>
+                            class="flex-1 rounded-lg bg-[#F7F6F1] text-sm px-3 py-2 text-gray-700">
+                        <button id="meteo-search"
+                            class="h-11 rounded-xl bg-white px-4 text-sm font-bold text-green-950 hover:bg-green-100">Chercher</button>
                     </div>
                 </form>
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p id="temperature-ville" class="font-['Playfair_Display',serif] text-[40px]"></p>
-                        <p id="ville" class="text-xs mt-1"></p>
-                    </div>
-                    <i class="fa-solid fa-sun text-[48px] text-[#F2B84B]"></i>
+
+                <div id="meteo-erreur" class="hidden rounded-xl bg-red-100 text-red-700 border border-red-500 text-sm font-medium py-4 px-3 text-center"></div>
+                <div id="meteo-loading" class="hidden rounded-xl bg-[#E3EBDD] text-[#1F4D3A] text-sm font-medium py-8 text-center">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i>Chargement de la météo...
+                </div>
+                
+                <div class="flex items-center justify-around">
+                    <p id="temperature-ville" class="font-['Playfair_Display',serif] text-[40px]">--</p>
+                    <p id="ville" class="text-lg mr-5">--</p>
                 </div>
                 <div class="grid grid-cols-3 gap-2 text-xs text-green-200">
-                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Vent<span id="vitesse_vent" class="mt-3 block text-sm"></span></div>
-                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Pluie<span id="pluie" class="mt-3 block text-sm"></span></div>
-                    <div  class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Humidité<span id="Humidite" class="mt-3 block text-sm"></span></div>
+                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Vent<span id="vitesse_vent" class="mt-3 block text-sm">--</span></div>
+                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Pluie<span id="pluie" class="mt-3 block text-sm">--</span></div>
+                    <div class="rounded-xl text-gray-700 bg-[#E3EBDD] p-3">Humidité<span id="Humidite" class="mt-3 block text-sm">--</span></div>
                 </div>
-                <button type="button" class="rounded-lg bg-[#E3EBDD] text-[#1F4D3A] text-xs font-medium py-2">
-                    ----
-                </button>
+                <p id="message_conseil"
+                    class="rounded-lg bg-[#E3EBDD] text-[#1F4D3A] text-xs font-medium py-2 text-center">
+                    Conseils pour prendre soin de vos plantes
+                </p>
 
             </div>
         </section>
@@ -143,7 +149,7 @@
                                     class="text-red-600">*</span></label>
                             <input id="quantité" name="quantité" type="text" inputmode="decimal" placeholder="Ex : 10"
                                 class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
-                                <p id="quantite-error" class="text-xs text-red-600"></p>
+                            <p id="quantite-error" class="text-xs text-red-600"></p>
                         </div>
 
                         <div class="flex flex-col gap-1">
@@ -170,7 +176,7 @@
                             <label for="image" class="text-sm font-semibold">Image (optionnelle)</label>
                             <input id="image" name="image" type="text" placeholder="Ex : https://site.com/plante.jpg"
                                 class="rounded-lg border border-gray-200 bg-[#F7F6F1] px-3 py-2 text-sm">
-                                <p id="image-error" class="text-xs text-red-600"></p>
+                            <p id="image-error" class="text-xs text-red-600"></p>
                         </div>
                     </div>
 
@@ -214,7 +220,8 @@
                     <option value="stock">Quantité croissante</option>
                 </select>
 
-                <button id="btn-reinitialiser" type="button" class="rounded-xl bg-[#1F4D3A] text-white font-semibold px-6 py-2">
+                <button id="btn-reinitialiser" type="button"
+                    class="rounded-xl bg-[#1F4D3A] text-white font-semibold px-6 py-2">
                     Réinitialiser
                 </button>
             </div>
@@ -222,10 +229,21 @@
             <div id="section_cartes" class=" mt-5 grid gap-3 grid-col-1 md:grid-cols-3 xl:grid-cols-4">
 
             </div>
+            <div id="vide" class="bg-white rounded-2xl p-8 text-center" hidden>
+                <p class="text-lg font-semibold text-[#1F4D3A]">Aucune plante trouvée</p>
+            </div>
 
         </section>
 
     </main>
+    <footer class="bg-[#1F4D3A] text-white mt-10 py-6">
+        <div class="mx-auto px-4 grid lg:grid-cols-3 gap-4 items-center text-center sm:grid-cols-1   ">
+
+            <p class="text-lg font-semibold">FloraDesk</p>
+            <p class="text-sm text-gray-300">Gérez votre pépinière en toute simplicité</p>
+            <p class="text-xs text-gray-400">© 2026 FloraDesk. Tous droits réservés.</p>
+        </div>
+    </footer>
 
 
 
